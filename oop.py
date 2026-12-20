@@ -16,7 +16,7 @@ class Product:
     def GetPrice(self):
         print(f"this is a product: {self.name}  price {self.price}$")    
         
-   def NewPriceCalculation(self , discount): # discount is local variable
+    def NewPriceCalculation(self , discount): # discount is local variable
         p=self.price- self.price*discount/100
         print(f"this is a product: {self.name}  price {p}$")    
         
