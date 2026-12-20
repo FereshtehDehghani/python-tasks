@@ -5,7 +5,29 @@
 # accounting
 # manager
 
+products = {
+    'HeadPhone': {'price': 850000, 'stock': 4},
+    'Mouse': {'price': 420000, 'stock': 10},
+    'Keyboard': {'price': 1200000, 'stock': 0},
+    'Monitor': {'price': 3500000, 'stock': 2},
+}
 
+Numbers=[1,2,6,8,9,3,4,7]
+# HW) print all odd numbers in power three from numbers
+print(list(filter(lambda x: x%2 !=0,list(map(lambda x:x**3,Numbers)))))
+
+# HW) report all products with more than 1 item quantity in stock   
+print({p:d for p,d in products.items() if d['stock']>1})        
+# HW) sort products by price from expensive to cheap 
+print(sorted(list(products.items()),key= lambda p:p[1]['price'],reverse=True))
+# HW) check availability of product with a lambda
+isAvailability =lambda x :products[x]['stock'] > 0
+prod=input("Select Product or print \'X\' to exite? ")
+
+print("Product availability in stock",isAvailability(prod))
+
+
+input()
 
 
 
@@ -22,29 +44,11 @@ print(sorted(people ,key= lambda pr:pr[0]))
 print(sorted(people ,key= lambda pr:pr[1]))
 
 
-Numbers=[1,2,6,8,9,3,4,7]
+
 # map()
 print( list( map( lambda x:x*1.2  , Numbers )) )
 # filter()
 print( list( filter( lambda x:x>4  , Numbers )) )
-
-# HW) print all odd numbers in power three from numbers
-# HW) report all products with more than 1 item quantity in stock   
-# HW) sort products by price from expensive to cheap 
-# HW) check availability of product with a lambda
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 input()
 #--------------------------------------------------------------
@@ -112,12 +116,7 @@ print([num for row in matrix for num in row])
 
 input()
 #########################################################################
-products = {
-    'HeadPhone': {'price': 850000, 'stock': 4},
-    'Mouse': {'price': 420000, 'stock': 10},
-    'Keyboard': {'price': 1200000, 'stock': 0},
-    'Monitor': {'price': 3500000, 'stock': 2},
-}
+
 
 def FilteredProductsByPrice(productsList):
     return {productName: d for productName, d in productsList.items() if d['price'] > 500000 and d['stock'] > 0}
