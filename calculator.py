@@ -1,59 +1,43 @@
 
-def Sum():
-    num1=int(input("Enter first number: "))
-    num2=int(input("Enter second number: "))
-    
-    print("Sum is:",num1+num2)
-    
-       
-def Subtraction(num1,num2):
-    
-    print("Subtraction Is: ",num1-num2)
-    
-         
- 
-def Multiplication():
-      num1=int(input("Enter first number: "))
-      num2=int(input("Enter second number: "))
-      return num1*num2
-    
-    
-def Division(num1,num2):
-      return num1/num2
+
+def Calculator():
+    num1=int(input('Enter number1: '))
+    num2=int(input('Enter number2: '))
+    return num1+num2 , num1-num2  , num1*num2 , num1/num2 
   
-  
- 
 def pickOperand(selectedOperand):  
+    plus,sub,crs,div = Calculator()
     if selectedOperand == "+":
-         Sum()
+         print(plus)
     elif selectedOperand == "-":
-        num1=int(input("Enter first number: "))
-        num2=int(input("Enter second number: "))
-        Subtraction(num1,num2)
+       print(sub)
     elif selectedOperand == "*":
-         print(Multiplication() )
-    elif selectedOperand == "/":
-         num1=int(input("Enter first number: "))
-         num2=int(input("Enter second number: "))
-         print(Division(num1,num2))
-                        
+       print(crs)
+    elif selectedOperand == "/":        
+         print(div)
+                              
+
+def PrintOperand():
+    operands =["+","-","*","/"]
+
+    for x in operands:
+       print(x)
+       
+              
+def GetOperand():    
+   while True:
+       op= input("Select Operand or print \'X\' to exite? ")
+       if(op == "x"): 
+           break
+       else:
+          pickOperand(op)
+        
              
-    
-            
-          
-      
-operands =["+","-","*","/"]
+PrintOperand() 
+GetOperand()  
 
-for x in operands:
-    print(x)
 
-while True:
-    
-     op= input("Select Operand or print \'X\' to exite? ")
-     if(op == "x"): 
-          break
-     else:
-         pickOperand(op)
+
      
      
          
