@@ -5,8 +5,6 @@
 #   3) Implementation in python
 
 
-
-##################################################################
 class Product:    
     def __init__(self,name,price,stock):
         self.name=name  # these are global variables for all class functions
@@ -20,6 +18,34 @@ class Product:
         p=self.price- self.price*discount/100
         print(f"this is a product: {self.name}  price {p}$")    
         
+
+class Sale:
+    def __init__(self,sale_list):
+        self.sale_list=sale_list
+        
+    def show_sale_list(self):
+        for p in self.sale_list:
+            print(f"Product: name: {p.name} , price: {p.price}, stock: {p.stock}")
+            print("============================") 
+    
+    def add_product(self,product):
+        self.sale_list.appened(product)          
+
+class Customer:
+    def __init__(self,name):
+        self.name=name
+    
+
+product_list=[Product(name, price,stock) for  name, price,stock in [("laptop",200,10),("monitor",200,10)]]
+
+sale1=Sale(product_list)
+sale1.show_sale_list() 
+    
+
+input()
+
+##################################################################
+
         
 
 p1=Product('Laptop',50000,10)
